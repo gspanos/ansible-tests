@@ -1,0 +1,16 @@
+services:
+  ansible:
+    build:
+      context: .
+      dockerfile: docker/ansible/Dockerfile
+    command: ansible-playbook -v play.yml
+    working_dir: /ansible
+    environment:
+      POSTGRES_PASSWORD: password123
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15.15-alpine3.22
+    environment:
+      POSTGRES_PASSWORD: password123

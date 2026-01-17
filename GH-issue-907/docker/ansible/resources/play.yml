@@ -1,0 +1,17 @@
+- hosts: localhost
+  vars:
+    pg_roles:
+      - { "name": "somebody" , pw: "SCRAM-SHA-256$4096:GQQkB0qaXJLSld0n8Mqw0g==$reWNrKD1xFy7U9J95m0Yz1yUGUruPpQF24DFf9l89jQ=:GGOc4tD3wa6WNRWOhYe0ttYLzS8jiGfEpcQvrpb3vLs=" , comment: "" , attr: "" }
+
+  tasks:
+    - name: create users, set passwords
+      community.postgresql.postgresql_user:
+        login_user: postgres
+        login_password: password123
+        host: postgres
+        name:     "{{ item.name }}"
+        password: "{{ item.pw }}"
+        comment:  "{{ item.comment }}"
+        role_attr_flags:  "{{ item.attr }}"
+        login_unix_socket: '/tmp'
+      loop: "{{ pg_roles }}"
